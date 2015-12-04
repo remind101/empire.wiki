@@ -1,5 +1,5 @@
 The following companies are using Empire in production.
 
-**NOTE**: If youre company is using Empire but not listed below, please add it!
+**NOTE**: If your company is using Empire but it's not listed below, please add it!
 
 * [Remind](https://remind.com)
