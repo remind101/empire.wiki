@@ -1,0 +1,15 @@
+## Slack interface
+
+We'd like to provide a native Slack slash command built into Empire for perform operations. See https://github.com/remind101/empire/pull/708 for a work in progress implementation.
+
+## Extended procfiles
+
+We'd like to support an "extended" procfile format. This first iteration of this will likely start with only allowing health checks to be configured. https://github.com/remind101/empire/pull/696 may be a pre-requisite to make this easy.
+
+## Scheduled tasks
+
+This may not necessarily be built into Empire itself, but maybe as a separate daemon that you can run that consumes the [Empire API over RPC](https://github.com/remind101/empire/issues/711)
+
+## Build on demand
+
+Within the GitHub Deployments integration, we could integration with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
