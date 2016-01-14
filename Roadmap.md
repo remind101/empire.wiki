@@ -13,3 +13,7 @@ This may not necessarily be built into Empire itself, but maybe as a separate da
 ## Build on demand
 
 Within the GitHub Deployments integration, we could integration with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
+
+## Support Docker logging drivers
+
+Now that ECS has support for configuring logging drivers and options, we can move to something more configurable and allow users to use something other than the json-file driver.
