@@ -3,3 +3,4 @@ The following companies are using Empire in production.
 **NOTE**: If your company is using Empire but it's not listed below, please add it!
 
 * [Remind](https://remind.com)
+* [Clearcare](http://clearcareonline.com)
