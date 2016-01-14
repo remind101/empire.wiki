@@ -12,7 +12,7 @@ This may not necessarily be built into Empire itself, but maybe as a separate da
 
 ## Build on demand
 
-Within the GitHub Deployments integration, we could integration with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
+Within the GitHub Deployments integration, we could integrate with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
 
 ## Support Docker logging drivers
 
