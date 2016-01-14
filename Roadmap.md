@@ -4,7 +4,7 @@ We'd like to provide a native Slack slash command built into Empire for perform 
 
 ## Extended procfiles
 
-We'd like to support an "extended" procfile format. This first iteration of this will likely start with only allowing health checks to be configured. https://github.com/remind101/empire/pull/696 may be a pre-requisite to make this easy.
+We'd like to support an "extended" procfile format. The first iteration of this will likely start with only allowing health checks to be configured. https://github.com/remind101/empire/pull/696 may be a pre-requisite to make this easy.
 
 ## Scheduled tasks
 
