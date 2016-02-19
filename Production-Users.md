@@ -7,3 +7,4 @@ The following companies are using Empire in production.
 * [Secret Sauce Partners](http://www.secretsaucepartners.com)
 * [EndeavorOps](http://www.endeavorops.com)
 * [SMRT Systems](http://smrtsystems.com)
+* [Lyst](http://developers.lyst.com/2015/11/24/services-at-lyst/)
