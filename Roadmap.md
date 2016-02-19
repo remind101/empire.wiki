@@ -10,7 +10,7 @@ We'd like to support an "extended" procfile format. The first iteration of this 
 
 This may not necessarily be built into Empire itself, but maybe as a separate daemon that you can run that consumes the [Empire API over RPC](https://github.com/remind101/empire/issues/711)
 
-## Build on demand
+## <strike>Build on demand</strike> Done
 
 Within the GitHub Deployments integration, we could integrate with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
 
