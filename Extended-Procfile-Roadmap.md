@@ -1,0 +1,24 @@
+## Step 1 - Pull ELB creation into `scheduler/ecs.Scheduler`
+
+Right now, attaching load balancers to ECS services is done as a decorator/middleware around the [ecs.ProcessManger](https://github.com/remind101/empire/blob/12factor/scheduler/ecs/ecs.go#L29) interface. A better approach would be to remove the ProcessManager interface and inject an lb.Manager into ecs.Scheduler. If someone wishes to use the ecs scheduler without the creation of load balancers, a null lb.Manager implementation can be injected.
+
+The primary benefit to doing this is that we can remove some uncessary and confusing layers of abstraction (ProcessManager).
+
+## Step 2 - Move port allocation into `scheduler/ecs`
+
+Currently, there are 2 problems with port allocation:
+
+1. We allocate a port per **app** instead of per **process**.
+2. The allocation is done within Empire core, where it's really an implementation detail of the ecs backend. There may come a day when we no longer need to allocate ports.
+
+We should move port allocation into `scheduler/ecs` so that ports are allocated for ECS services as needed. The `Ports`, `Exposure`, `LoadBalancer` and `SSLCert` attributes on the [scheduler.Process](https://github.com/remind101/empire/blob/233a383ef624ce3ab81d8d6cd5d6cf4f0d3d167b/scheduler/scheduler.go#L53-L93) will be replaced by a single `Exposure` attribute, which will allow consumers to declaritively define the processes exposure settings as "http", "https", "tcp", etc.
+
+## Step 3 - Refactor how we store process configuration
+
+Currently, process configuration (desired count, constraints, etc) are stored in a processes table. With an extended Procfile, we'll need to store more information (e.g. health check configurations, exposure settings, etc). It may be better to define an application manifest and store it as a document instead.
+
+Some work has already been done to move towards this in https://github.com/remind101/empire/pull/696
+
+## Step 4 - Implement the new extended Procfile format
+
+Once the steps above are complete, accept a new Procfile format should be extremely easy/straightforward.
