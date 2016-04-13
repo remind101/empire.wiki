@@ -21,4 +21,4 @@ Some work has already been done to move towards this in https://github.com/remin
 
 ## Step 4 - Implement the new extended Procfile format
 
-Once the steps above are complete, accept a new Procfile format should be extremely easy/straightforward.
+Once the steps above are complete, accepting a new Procfile format should be extremely easy/straightforward.
