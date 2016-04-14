@@ -36,12 +36,12 @@ Then I'd get 3 CNAMEs:
 
 Currently, it only supports HTTP/HTTPS. We also want to be able to define TCP.
 
-## Step 4 - Refactor how we store process configuration
+## Step 5 - Refactor how we store process configuration
 
 Currently, process configuration (desired count, constraints, etc) are stored in a processes table. With an extended Procfile, we'll need to store more information (e.g. health check configurations, exposure settings, etc). It may be better to define an application manifest and store it as a document instead.
 
 Some work has already been done to move towards this in https://github.com/remind101/empire/pull/696
 
-## Step 5 - Implement the new extended Procfile format
+## Step 6 - Implement the new extended Procfile format
 
 Once the steps above are complete, accepting a new Procfile format should be extremely easy/straightforward.
