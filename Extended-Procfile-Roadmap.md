@@ -28,8 +28,8 @@ Then I'd get 3 CNAMEs:
 
 ```
 <app>.empire
-<app>.web.empire
-<app>.api.empire
+<app>-web.empire
+<app>-api.empire
 ```
 
 ## Step 4 - Refactor how we define process exposure
