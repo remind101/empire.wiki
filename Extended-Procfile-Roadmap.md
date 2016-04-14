@@ -1,4 +1,4 @@
-## Step 1 - Pull ELB creation into `scheduler/ecs.Scheduler`
+## <strike>Step 1 - Pull ELB creation into `scheduler/ecs.Scheduler`</strike> [Done](https://github.com/remind101/empire/pull/783)
 
 Right now, attaching load balancers to ECS services is done as a decorator/middleware around the [ecs.ProcessManger](https://github.com/remind101/empire/blob/12factor/scheduler/ecs/ecs.go#L29) interface. A better approach would be to remove the ProcessManager interface and inject an lb.Manager into ecs.Scheduler. If someone wishes to use the ecs scheduler without the creation of load balancers, a null lb.Manager implementation can be injected.
 
