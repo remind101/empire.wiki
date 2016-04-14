@@ -32,6 +32,10 @@ Then I'd get 3 CNAMEs:
 <app>.api.empire
 ```
 
+## Step 4 - Refactor how we define process exposure
+
+Currently, it only supports HTTP/HTTPS. We also want to be able to define TCP.
+
 ## Step 4 - Refactor how we store process configuration
 
 Currently, process configuration (desired count, constraints, etc) are stored in a processes table. With an extended Procfile, we'll need to store more information (e.g. health check configurations, exposure settings, etc). It may be better to define an application manifest and store it as a document instead.
