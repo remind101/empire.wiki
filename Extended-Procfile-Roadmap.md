@@ -4,7 +4,7 @@ Right now, attaching load balancers to ECS services is done as a decorator/middl
 
 The primary benefit to doing this is that we can remove some uncessary and confusing layers of abstraction (ProcessManager).
 
-## Step 2 - Move port allocation into `scheduler/ecs`
+## <strike>Step 2 - Move port allocation into `scheduler/ecs`</strike> [Done](https://github.com/remind101/empire/pull/785)
 
 Currently, there are 2 problems with port allocation:
 
