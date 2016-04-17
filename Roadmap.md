@@ -12,6 +12,12 @@ See https://github.com/remind101/empire/wiki/Extended-Procfile-Roadmap for more 
 
 This may not necessarily be built into Empire itself, but maybe as a separate daemon that you can run that consumes the [Empire API over RPC](https://github.com/remind101/empire/issues/711)
 
+## GRPC based API
+
+The current API is a re-construction of the [Heroku Platform API](https://devcenter.heroku.com/articles/platform-api-reference) and we use a fork of the [hk](https://github.com/heroku/hk) client. As Empire has grown, we've begun to outgrow the constraints of the Heroku API.
+
+To avoid server/client boilerplate, I would suggest that we move to a GRPC based API and client. GRPC also handles bi-directional streaming well, which means we could get rid of the Hijack hacks for interactive runs.
+
 ## <strike>Build on demand</strike> [Done](https://github.com/remind101/empire/pull/747)
 
 Within the GitHub Deployments integration, we could integrate with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
