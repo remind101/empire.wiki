@@ -32,7 +32,7 @@ Then I'd get 3 CNAMEs:
 <app>-api.empire
 ```
 
-## Step 4 - Refactor how we define process exposure
+## <strike>Step 4 - Refactor how we define process exposure</strike> [Done](https://github.com/remind101/empire/pull/788)
 
 Currently, it only supports HTTP/HTTPS. We also want to be able to define TCP.
 
