@@ -56,7 +56,7 @@ web:
   labels:
     "com.remind.default": "var"
   # For processes named "web". Should this just be the default?
-  exposure:
+  expose:
     type: http
     external: true
     checks:
@@ -65,7 +65,7 @@ web:
       unhealthy_threshold: 10
 grpc:
   command: ./bin/grpc
-  exposure:
+  expose:
     type: tcp
     checks:
       healthy_threshold: 2
