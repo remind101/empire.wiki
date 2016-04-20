@@ -45,3 +45,25 @@ Some work has already been done to move towards this in https://github.com/remin
 ## Step 6 - Implement the new extended Procfile format
 
 Once the steps above are complete, accepting a new Procfile format should be extremely easy/straightforward.
+
+**Example**
+
+```yaml
+web:
+  command: ./bin/web
+  # For processes named "web". Should this just be the default?
+  exposure:
+    type: http
+    external: true
+    checks:
+      path: /health
+      healthy_threshold: 2
+      unhealthy_threshold: 10
+grpc:
+  command: ./bin/grpc
+  exposure:
+    type: tcp
+    checks:
+      healthy_threshold: 2
+      unhealthy_threshold: 10
+```
