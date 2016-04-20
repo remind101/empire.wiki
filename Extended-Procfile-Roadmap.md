@@ -59,7 +59,7 @@ web:
   expose:
     type: http
     external: true
-    health_check:
+    check:
       path: /health
       healthy_threshold: 2
       unhealthy_threshold: 10
@@ -67,7 +67,7 @@ grpc:
   command: ./bin/grpc
   expose:
     type: tcp
-    health_check:
+    check:
       healthy_threshold: 2
       unhealthy_threshold: 10
 ```
