@@ -49,28 +49,21 @@ Once the steps above are complete, accepting a new Procfile format should be ext
 **Example**
 
 ```yaml
-app:
-  name: acme-inc
-  environment:
-    DEFAULT: "var"
-  labels:
-    com.remind.default: "var"
-processes:
-  web:
-    command: ./bin/web
-    # For processes named "web". Should this just be the default?
-    expose:
-      type: http
-      external: true
-      check:
-        path: /health
-        healthy_threshold: 2
-        unhealthy_threshold: 10
-  grpc:
-    command: ./bin/grpc
-    expose:
-      type: tcp
-      check:
-        healthy_threshold: 2
-        unhealthy_threshold: 10
+web:
+  command: ./bin/web
+  # For processes named "web". Should this just be the default?
+  expose:
+    type: http
+    external: true
+    check:
+      path: /health
+      healthy_threshold: 2
+      unhealthy_threshold: 10
+grpc:
+  command: ./bin/grpc
+  expose:
+    type: tcp
+    check:
+      healthy_threshold: 2
+      unhealthy_threshold: 10
 ```
