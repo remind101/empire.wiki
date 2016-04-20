@@ -54,7 +54,7 @@ web:
   environment:
     DEFAULT: "var"
   labels:
-    "com.remind.default": "var"
+    com.remind.default: "var"
   # For processes named "web". Should this just be the default?
   expose:
     type: http
