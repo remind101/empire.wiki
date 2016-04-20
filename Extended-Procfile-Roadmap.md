@@ -51,6 +51,10 @@ Once the steps above are complete, accepting a new Procfile format should be ext
 ```yaml
 web:
   command: ./bin/web
+  environment:
+    DEFAULT: "var"
+  labels:
+    "com.remind.default": "var"
   # For processes named "web". Should this just be the default?
   exposure:
     type: http
