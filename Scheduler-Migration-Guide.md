@@ -22,7 +22,7 @@ You have two options:
 This will remove the old ECS services, and ELB's.
 
 ```console
-$ emp set EMPIRE_SCHEDULER_MIGRATION=step2`
+$ emp set EMPIRE_SCHEDULER_MIGRATION=step2
 ```
 
 ### Step 4 - Finalize the migration
