@@ -1,5 +1,7 @@
 ## Migrating an app to the CloudFormation backend
 
+This document will guide you in the steps necessary to safely migrate applications to the new CloudFormation backend.
+
 ### Step 1 - Create the CloudFormation stack
 
 The first step will create the new CloudFormation stack with the ECS/ELB resources created, but without altering the `<app>.empire` CNAME record.
