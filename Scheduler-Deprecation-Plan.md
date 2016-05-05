@@ -1,6 +1,6 @@
 ## 0.11.0
 
-CloudFormation scheduler becomes the default, but existing ECS scheduler remains active for apps that were previously deployed with it. Users should use the [[Scheduler Migration Guide]] to migration applications from the ECS scheduler to the CloudFormation scheduler.
+CloudFormation scheduler becomes the default, but existing ECS scheduler remains active for apps that were previously deployed with it. Users should use the [[Scheduler Migration Guide]] to migrate applications from the ECS scheduler to the CloudFormation scheduler.
 
 This release deprecates the ECS scheduler.
 
