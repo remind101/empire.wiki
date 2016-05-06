@@ -1,6 +1,6 @@
 ## Migrating an app to the CloudFormation backend
 
-This document will guide you in the steps necessary to safely migrate applications to the new CloudFormation backend.
+This document will guide you in the steps necessary to safely migrate applications to the new CloudFormation backend, with minimal amount of downtime.
 
 ### Step 1 - Create the CloudFormation stack
 
@@ -34,3 +34,7 @@ $ emp set EMPIRE_SCHEDULER_MIGRATION=step2
 ```console
 $ emp unset EMPIRE_SCHEDULER_MIGRATION
 ```
+
+## Downtime
+
+During the migration, the only downtime that should occur is within step 2, when DNS is swapped from the old load balancer to the new load balancer. If zero downtime is needed, you can point other applications directly at the ELB hostname temporarily until the new CNAME is resolvable.
