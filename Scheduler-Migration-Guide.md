@@ -12,6 +12,8 @@ To perform the first step, run:
 $ emp set EMPIRE_SCHEDULER_MIGRATION=step1
 ```
 
+Then wait for the new CloudFormation stack to finish creating: https://console.aws.amazon.com/cloudformation/home
+
 ### Step 2 - Swap DNS
 
 You have two options:
