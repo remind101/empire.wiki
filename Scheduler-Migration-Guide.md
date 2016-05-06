@@ -14,7 +14,7 @@ $ emp set EMPIRE_SCHEDULER_MIGRATION=step1
 
 Then wait for the new CloudFormation stack to finish creating: https://console.aws.amazon.com/cloudformation/home
 
-If the stack creation is rolled back, take not of the error in the stack events, fix the issue (usually Empire is misconfigured, or you haven't given Empire the necessary permissions), then destroy the stack, and run step1 again:
+If the stack creation is rolled back, take note of the error in the stack events, fix the issue (usually Empire is misconfigured, or you haven't given Empire the necessary permissions), then destroy the stack, and run step1 again:
 
 ```console
 $ emp set EMPIRE_SCHEDULER_MIGRATION=step1
