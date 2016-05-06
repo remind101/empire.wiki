@@ -27,6 +27,8 @@ You have two options:
 1. Manually remove the `<app>.empire` CNAME and then proceed to step 3.
 2. Manually remove the `<app>.empire` CNAME, then set the `DNS` parameter to `true` in the newly created CloudFormation stack. Use this if you want to test the new stack before completely removing the old ECS/ELB resources.
 
+If you're running a high load service, you may need to contact AWS support to pre-warm the new ELB.
+
 ### Step 3 - Remove the old ECS/ELB resources
 
 This will remove the old ECS services, and ELB's.
