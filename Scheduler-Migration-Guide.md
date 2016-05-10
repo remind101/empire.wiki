@@ -46,3 +46,7 @@ $ emp unset EMPIRE_SCHEDULER_MIGRATION
 ## Downtime
 
 During the migration, the only downtime that should occur is within step 2, when DNS is swapped from the old load balancer to the new load balancer. If zero downtime is needed, you can point applications directly at the ELB hostname temporarily until the new CNAME is resolvable.
+
+## Rollback
+
+If for whatever reason, you need to roll _back_ to the old scheduler, that can be done easily by simply removing the CloudFormation stack, then restarting the application.
