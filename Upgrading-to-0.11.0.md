@@ -22,7 +22,7 @@ Moving to the CloudFormation backend will require some addition IAM permissions 
 
 ### Permissions
 
-Additionally, you'll need to add some extra permissions to Empires IAM policy. Here's an example of the IAM statements that you can add to the policy:
+Additionally, you'll need to add some extra permissions to Empire's IAM policy. Here's an example of the IAM statements that you can add to the policy:
 
 ```json
 {
