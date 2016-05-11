@@ -18,6 +18,14 @@ The current API is a re-construction of the [Heroku Platform API](https://devcen
 
 To avoid server/client boilerplate, I would suggest that we move to a GRPC based API and client. GRPC also handles bi-directional streaming well, which means we could get rid of the Hijack hacks for interactive runs.
 
+## Custom CloudFormation resources
+
+See https://github.com/remind101/empire/issues/810
+
+## <strike>CloudFormation scheduling backend</strike> [Done](https://github.com/remind101/empire/pull/803)
+
+https://github.com/remind101/empire/issues/578
+
 ## <strike>Build on demand</strike> [Done](https://github.com/remind101/empire/pull/747)
 
 Within the GitHub Deployments integration, we could integrate with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
