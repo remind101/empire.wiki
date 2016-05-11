@@ -37,8 +37,8 @@ Additionally, you'll need to add some extra permissions to Empires IAM policy. H
   "Effect": "Allow",
   "Action": [
     "sns:Publish"
-              ],
-              "Resource": { "Ref": "CustomResourcesTopic" }
+  ],
+  "Resource": { "Ref": "CustomResourcesTopic" }
 },
 {
   "Effect": "Allow",
@@ -50,8 +50,8 @@ Additionally, you'll need to add some extra permissions to Empires IAM policy. H
     "s3:GetObjectVersion",
     "s3:GetObjectAcl",
     "s3:GetObjectVersionAcl"
-              ],
-              "Resource": { "Fn::Join": ["", ["arn:aws:s3:::", { "Ref": "TemplateBucket" }, "/*"]] }
+  ],
+  "Resource": { "Fn::Join": ["", ["arn:aws:s3:::", { "Ref": "TemplateBucket" }, "/*"]] }
 },
 {
   "Effect": "Allow",
@@ -69,15 +69,15 @@ Additionally, you'll need to add some extra permissions to Empires IAM policy. H
   "Effect": "Allow",
   "Action": [
     "elasticloadbalancing:SetLoadBalancerPoliciesOfListener"
-              ],
-              "Resource": ["*"]
+  ],
+  "Resource": ["*"]
 },
 {
   "Effect": "Allow",
   "Action": [
     "route53:GetChange*"
-              ],
-              "Resource": "arn:aws:route53:::change/*"
+  ],
+  "Resource": "arn:aws:route53:::change/*"
 },
 ```
 
