@@ -20,7 +20,7 @@ Moving to the CloudFormation backend will require some addition IAM permissions 
 * `EMPIRE_CUSTOM_RESOURCES_TOPIC`: This should be the ARN of an SNS topic that the CloudFormation backend will use to send requests to create `Custom::InstancePort` resources.
 * `EMPIRE_CUSTOM_RESOURCES_QUEUE`: This should be the queue url of an SQS queue that is subscribed to the SNS topic above. Empire will poll this queue for custom resources to provision.
 
-It's recommended that you also set the `EMPIRE_ENVIRONMENT` variable to something meaningful. Empire will use this a prefix to the names of CloudFormation stacks that get created. If you're running multiple environments in a single AWS account, be sure to set this.
+It's recommended that you also set the `EMPIRE_ENVIRONMENT` variable to something meaningful (e.g. `production` or `staging`). Empire will use this a prefix to the names of CloudFormation stacks that get created. If you're running multiple environments in a single AWS account, be sure to set this.
 
 ### Permissions
 
