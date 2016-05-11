@@ -83,4 +83,4 @@ Additionally, you'll need to add some extra permissions to Empire's IAM policy. 
 },
 ```
 
-Full a full list of IAM permissions that Empire requires, you can refer to the [EmpirePolicy resource in the example CloudFormation stack](https://github.com/remind101/empire/blob/master/docs/cloudformation.json)
+For a full list of IAM permissions that Empire requires, you can refer to the [EmpirePolicy resource in the example CloudFormation stack](https://github.com/remind101/empire/blob/master/docs/cloudformation.json)
