@@ -24,7 +24,7 @@ It's recommended that you also set the `EMPIRE_ENVIRONMENT` variable to somethin
 
 ### Permissions
 
-Additionally, you'll need to add some extra permissions to Empire's IAM policy. Here's an example of the IAM statements that you can add to the policy:
+Additionally, you'll need to add some extra permissions to Empire's IAM policy. Here's an example of the IAM statements that you should add:
 
 ```json
 {
