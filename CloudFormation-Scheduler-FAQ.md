@@ -9,3 +9,76 @@ Over time, this has grown increasingly cumbersome to maintain, and forced Empire
 ### What about existing applications?
 
 With the 0.11.0 release, CloudFormation becomes the default backend for _new_ apps, but existing applications will continue to use the old backend, until you migrate those applications to the CloudFormation backend. You can follow the steps outlined in the [[Scheduler Migration Guide]] to migrate applications.
+
+### Upgrading
+
+Moving to the CloudFormation backend will require some addition IAM permissions and AWS resources:
+
+### Resources
+
+* `EMPIRE_S3_TEMPLATE_BUCKET`: This should be the name of an S3 bucket that Empire can use to store CloudFormation templates.
+* `EMPIRE_CUSTOM_RESOURCES_TOPIC`: This should be the ARN of an SNS topic that the CloudFormation backend will use to send requests to create `Custom::InstancePort` resources.
+* `EMPIRE_CUSTOM_RESOURCES_QUEUE`: This should be the queue url of an SQS queue that is subscribed to the SNS topic above. Empire will poll this queue for custom resources to provision.
+
+### Permissions
+
+Additionally, you'll need to add some extra permissions to Empires IAM policy. Here's an example of the IAM statements that you can add to the policy:
+
+```json
+{
+  "Effect": "Allow",
+  "Action": [
+    "sqs:ReceiveMessage",
+    "sqs:DeleteMessage"
+  ],
+  "Resource": { "Fn::GetAtt": ["CustomResourcesQueue", "Arn"] }
+},
+{
+  "Effect": "Allow",
+  "Action": [
+    "sns:Publish"
+              ],
+              "Resource": { "Ref": "CustomResourcesTopic" }
+},
+{
+  "Effect": "Allow",
+  "Action": [
+    "s3:PutObject",
+    "s3:PutObjectAcl",
+    "s3:PutObjectVersionAcl",
+    "s3:GetObject",
+    "s3:GetObjectVersion",
+    "s3:GetObjectAcl",
+    "s3:GetObjectVersionAcl"
+              ],
+              "Resource": { "Fn::Join": ["", ["arn:aws:s3:::", { "Ref": "TemplateBucket" }, "/*"]] }
+},
+{
+  "Effect": "Allow",
+  "Action": [
+    "cloudformation:CreateStack",
+    "cloudformation:UpdateStack",
+    "cloudformation:DeleteStack",
+    "cloudformation:ListStackResources",
+    "cloudformation:DescribeStackResource",
+    "cloudformation:DescribeStacks"
+  ],
+  "Resource": ["*"]
+},
+{
+  "Effect": "Allow",
+  "Action": [
+    "elasticloadbalancing:SetLoadBalancerPoliciesOfListener"
+              ],
+              "Resource": ["*"]
+},
+{
+  "Effect": "Allow",
+  "Action": [
+    "route53:GetChange*"
+              ],
+              "Resource": "arn:aws:route53:::change/*"
+},
+```
+
+Full a full list of IAM permissions that Empire requires, you can refer to the [EmpirePolicy resource in the example CloudFormation stack](https://github.com/remind101/empire/blob/master/docs/cloudformation.json)
