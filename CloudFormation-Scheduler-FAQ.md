@@ -8,4 +8,4 @@ Over time, this has grown increasingly cumbersome to maintain, and forced Empire
 
 ### What about existing applications?
 
-With the 0.11.0 release, CloudFormation becomes the default backend for _new_ apps, but existing applications will continue using the old backend, until you migrate those applications to CloudFormation. You can follow the steps outlined in the [[Scheduler Migration Guide]] to migrate applications to CloudFormation.
+With the 0.11.0 release, CloudFormation becomes the default backend for _new_ apps, but existing applications will continue to use the old backend, until you migrate those applications to CloudFormation. You can follow the steps outlined in the [[Scheduler Migration Guide]] to migrate applications to CloudFormation.
