@@ -2,7 +2,7 @@ As of 0.11.0, Empire uses CloudFormation to provision AWS resources. The existin
 
 ### Why?
 
-When we first built Empire, ECS had just been made generally available and CloudFormation didn't have support for any of t he ECS resources, so we had to use the raw AWS api's to provision services and task definitions.
+When we first built Empire, ECS had just been made generally available and CloudFormation didn't have support for any of the ECS resources, so we had to use the raw AWS api's to provision services and task definitions.
 
 Over time, this has grown increasingly cumbersome to maintain, and forced Empire to become a state manager, like Terraform and CloudFormation. Moving resource state management to CloudFormation opens up a lot of possibilities for Empire moving forward, since it reduces to scope of what we have to build and maintain.
 
