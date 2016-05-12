@@ -45,7 +45,9 @@ $ emp unset EMPIRE_SCHEDULER_MIGRATION
 
 ## Downtime
 
-During the migration, the only downtime that should occur is within step 2, when DNS is swapped from the old load balancer to the new load balancer. This downtime should be minimal (if any) since both the old load balancer and the new load balancer will be accepting traffic. If absolute zero downtime is needed, you can point applications directly at the ELB hostname temporarily until the new CNAME is resolvable.
+During the migration, the only downtime that should occur is within step 2, when DNS is swapped from the old load balancer to the new load balancer. This downtime should be minimal (if any) since both the old load balancer and the new load balancer will be accepting traffic.
+
+To minimize downtime, it's recommended that you increase the TTL to ~5 minutes (and wait a few minutes for the change to propagate) before removing the CNAME and setting the `DNS` parameter in the stack. We used this method at Remind to migrate the majority of our services without any downtime.
 
 ## Rollback
 
