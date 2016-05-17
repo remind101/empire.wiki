@@ -70,7 +70,9 @@ Additionally, you'll need to add some extra permissions to Empire's IAM policy. 
 {
   "Effect": "Allow",
   "Action": [
-    "elasticloadbalancing:SetLoadBalancerPoliciesOfListener"
+    "elasticloadbalancing:SetLoadBalancerPoliciesOfListener",
+    "elasticloadbalancing:CreateLoadBalancerListeners",
+    "elasticloadbalancing:DeleteLoadBalancerListeners",
   ],
   "Resource": ["*"]
 },
