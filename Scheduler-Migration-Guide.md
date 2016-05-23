@@ -51,4 +51,9 @@ To minimize downtime, it's recommended that you increase the TTL to ~5 minutes (
 
 ## Rollback
 
-If for whatever reason, you need to roll _back_ to the old scheduler, that can be done easily by simply removing the CloudFormation stack, then restarting the application.
+If for whatever reason, you need to roll _back_ to the old scheduler, you can do so manually with these steps:
+
+1. Update the `backend` column in the `scheduler_migration` table to `ecs`.
+2. Manually update the CloudFormation stack and set the DNS parameter to `false`.
+3. Deploy the application again.
+4. Manually remove the CloudFormation stack.
