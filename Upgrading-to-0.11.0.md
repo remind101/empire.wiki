@@ -63,7 +63,8 @@ Additionally, you'll need to add some extra permissions to Empire's IAM policy. 
     "cloudformation:DeleteStack",
     "cloudformation:ListStackResources",
     "cloudformation:DescribeStackResource",
-    "cloudformation:DescribeStacks"
+    "cloudformation:DescribeStacks",
+    "cloudformation:ValidateTemplate"
   ],
   "Resource": ["*"]
 },
