@@ -28,7 +28,6 @@ Digest: sha256:12abf9149a0db85e12d1e8d160baa4a25043b53b63b1433a1d57f6f7154e7515
 Status: Downloaded newer image for remind101/acme-inc:master
 Status: Created new release v2 for acme-inc
 Status: Updating "dev-acme-inc" stack
-Status: Stack stabilized
 Status: Waiting for 2 ECS services to stabilize
 Status: acme-inc-web-abcd1234 stabilized
 Status: acme-inc-worker-abcd1234 stabilized
