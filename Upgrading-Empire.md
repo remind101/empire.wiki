@@ -2,7 +2,7 @@ This document describes the general steps and best practices when upgrading to a
 
 ### Backup your database!
 
-Some upgrades will contain database migrations. These migrations are automatic, so if any of them fail, the entire upgrade will be rolled back, but it's still a good idea to make a backup before attempting to upgrade Empire.
+Some upgrades will contain database migrations. These migrations are atomic, so if any of them fail, the entire upgrade will be rolled back, but it's still a good idea to make a backup before attempting to upgrade Empire.
 
 ### Migrate the database
 
