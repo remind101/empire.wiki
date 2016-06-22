@@ -31,5 +31,5 @@ Status: Updating "dev-acme-inc" stack
 Status: Waiting for 2 ECS services to stabilize
 Status: acme-inc-web-abcd1234 stabilized
 Status: acme-inc-worker-abcd1234 stabilized
-Status: Deployment complete
+Status: All services stabilized
 ```
