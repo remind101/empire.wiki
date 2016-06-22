@@ -9,7 +9,7 @@ I'd like to change this so that deployments to Empire are considered "complete" 
 
 ### Step 1 - Status updates in the deployment stream
 
-If we wait for ECS services to stabilize, it would be useful to see more information in `emp deploy`. In this step, we'd augment the [scheduler.Scheduler#Submit](https://github.com/remind101/empire/blob/b836b09383b94ec45dc0ad087b8221d7a035978e/scheduler/scheduler.go#L121) interface method to be:
+It would be useful to see more information in `emp deploy`. In this step, we'd augment the [scheduler.Scheduler#Submit](https://github.com/remind101/empire/blob/b836b09383b94ec45dc0ad087b8221d7a035978e/scheduler/scheduler.go#L121) interface method to be:
 
 ```diff
 - Submit(context.Context, *App) error
@@ -31,8 +31,9 @@ Digest: sha256:12abf9149a0db85e12d1e8d160baa4a25043b53b63b1433a1d57f6f7154e7515
 Status: Downloaded newer image for remind101/acme-inc:master
 Status: Created new release v2 for acme-inc
 Status: Updating "dev-acme-inc" stack
-Status: Waiting for 2 ECS services to stabilize
-Status: acme-inc-web-abcd1234 stabilized
-Status: acme-inc-worker-abcd1234 stabilized
-Status: All services stabilized
+Status: Stack updated
 ```
+
+### Step 2 - Wait for ECS deployments to stabilize
+
+In this step, we'll change the CloudFormation backend to wait for the ECS deployments to transition to the ACTIVE state. Basically, when we submit a new template to CloudFormation, we'll set some outputs that include the id of the ECS deployments that were created. The backend would then wait for those deployments to either become ACTIVE, or INACTIVE (meaning another release made this one obsolete).
