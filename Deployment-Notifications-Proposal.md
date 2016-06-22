@@ -1,6 +1,9 @@
 Historically, deployments to Empire are considered complete once we've submitted the new release to the scheduling backend. For the CloudFormation backend, this means the new template has been submitted (doesn't wait for the update to complete) and for the legacy ECS backend it means the ECS services have been updated with the new task definitions. This has some potentially negative UX, because you need to poll `emp ps` to see if your deployment is actually running or not.
 
-I'd like to change this so that deployments to Empire are considered "complete" once the new release is actually running. For `emp deploy`, this means that the command wouldn't return until the release is running on the cluster (or superceded by another release). For GitHub deployments, this means the deployment status wouldn't be updated to the **success** state until the release is running on the cluster.
+I'd like to change this so that deployments to Empire are considered "complete" once the new release is actually running.
+
+* For `emp deploy`, this means that the command wouldn't return until the release is running on the cluster (or superceded by another release).
+* For GitHub deployments, this means the deployment status wouldn't be updated to the **success** state until the release is running on the cluster.
 
 ## Plan
 
