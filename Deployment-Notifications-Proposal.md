@@ -15,7 +15,7 @@ If we wait for ECS services to stabilize, it would be useful to see more informa
 
 This will allow implementors to send status updates back to Empire, which Empire can then put in the `emp deploy` stream. For example, deploying using the CloudFormation backend might look like this:
 
-```
+```console
 $ emp deploy remind101/acme-inc:master
 master: Pulling from remind101/acme-inc
 420890c9e918: Already exists
