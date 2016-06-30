@@ -36,4 +36,4 @@ Status: Stack updated
 
 ### Step 2 - Wait for ECS deployments to stabilize
 
-In this step, we'll change the CloudFormation backend to wait for the ECS deployments to transition to the ACTIVE state. Basically, when we submit a new template to CloudFormation, we'll set some outputs that include the id of the ECS deployments that were created. The backend would then wait for those deployments to either become ACTIVE, or INACTIVE (meaning another release made this one obsolete).
+In this step, we'll change the CloudFormation backend to wait for the ECS deployments to transition to the PRIMARY state. Basically, when we submit a new template to CloudFormation, we'll set some outputs that include the id of the ECS deployments that were created. The backend would then wait for those deployments to either become PRIMARY, or INACTIVE (meaning another release made this one obsolete).
