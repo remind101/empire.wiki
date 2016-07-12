@@ -8,7 +8,7 @@ We'd like to support an "extended" procfile format. The first iteration of this 
 
 See https://github.com/remind101/empire/wiki/Extended-Procfile-Roadmap for more information.
 
-## Scheduled tasks
+## <strike>Scheduled tasks</strike> [Done](https://github.com/remind101/empire/pull/919)
 
 This may not necessarily be built into Empire itself, but maybe as a separate daemon that you can run that consumes the [Empire API over RPC](https://github.com/remind101/empire/issues/711)
 
