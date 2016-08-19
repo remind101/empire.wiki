@@ -18,7 +18,7 @@ The current API is a re-construction of the [Heroku Platform API](https://devcen
 
 To avoid server/client boilerplate, I would suggest that we move to a GRPC based API and client. GRPC also handles bi-directional streaming well, which means we could get rid of the Hijack hacks for interactive runs.
 
-## Custom CloudFormation resources
+## <strike>Custom CloudFormation resources</strike> [Done](https://github.com/remind101/empire/pull/855)
 
 See https://github.com/remind101/empire/issues/810
 
