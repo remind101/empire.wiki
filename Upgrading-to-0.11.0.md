@@ -1,4 +1,4 @@
-As of 0.11.0, the default scheduling backend in Empire uses CloudFormation to provision AWS resources. The existing non-CloudFormation scheduler is now deprecated and will be removed in the 1.0 release of Empire. Existing users are encouraged to migrate their applications to the new CloudFormation backend using the [[Scheduler Migration Guide]].
+As of 0.11.0, the default scheduling backend in Empire uses CloudFormation to provision AWS resources. The legacy ECS scheduler is now deprecated and will be removed in the 1.0 release of Empire. Existing users are encouraged to migrate their applications to the new CloudFormation backend using the [[Scheduler Migration Guide]].
 
 ### Why?
 
