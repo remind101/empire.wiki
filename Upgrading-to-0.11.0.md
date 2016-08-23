@@ -24,66 +24,6 @@ It's recommended that you also set the `EMPIRE_ENVIRONMENT` variable to somethin
 
 ### Permissions
 
-Additionally, you'll need to add some extra permissions to Empire's IAM policy. Here's an example of the IAM statements that you should add:
+Additionally, you'll need to add some extra permissions to Empire's IAM policy. Refer to the [EmpirePolicy resource in the example CloudFormation stack](https://github.com/remind101/empire/blob/master/docs/cloudformation.json) for details on the exact IAM permissions that Empire requires.
 
-```json
-{
-  "Effect": "Allow",
-  "Action": [
-    "sqs:ReceiveMessage",
-    "sqs:DeleteMessage"
-  ],
-  "Resource": { "Fn::GetAtt": ["CustomResourcesQueue", "Arn"] }
-},
-{
-  "Effect": "Allow",
-  "Action": [
-    "sns:Publish"
-  ],
-  "Resource": { "Ref": "CustomResourcesTopic" }
-},
-{
-  "Effect": "Allow",
-  "Action": [
-    "s3:PutObject",
-    "s3:PutObjectAcl",
-    "s3:PutObjectVersionAcl",
-    "s3:GetObject",
-    "s3:GetObjectVersion",
-    "s3:GetObjectAcl",
-    "s3:GetObjectVersionAcl"
-  ],
-  "Resource": { "Fn::Join": ["", ["arn:aws:s3:::", { "Ref": "TemplateBucket" }, "/*"]] }
-},
-{
-  "Effect": "Allow",
-  "Action": [
-    "cloudformation:CreateStack",
-    "cloudformation:UpdateStack",
-    "cloudformation:DeleteStack",
-    "cloudformation:ListStackResources",
-    "cloudformation:DescribeStackResource",
-    "cloudformation:DescribeStacks",
-    "cloudformation:ValidateTemplate"
-  ],
-  "Resource": ["*"]
-},
-{
-  "Effect": "Allow",
-  "Action": [
-    "elasticloadbalancing:SetLoadBalancerPoliciesOfListener",
-    "elasticloadbalancing:CreateLoadBalancerListeners",
-    "elasticloadbalancing:DeleteLoadBalancerListeners"
-  ],
-  "Resource": ["*"]
-},
-{
-  "Effect": "Allow",
-  "Action": [
-    "route53:GetChange*"
-  ],
-  "Resource": "arn:aws:route53:::change/*"
-},
-```
-
-For a full list of IAM permissions that Empire requires, you can refer to the [EmpirePolicy resource in the example CloudFormation stack](https://github.com/remind101/empire/blob/master/docs/cloudformation.json)
+In addition, to use the new native scheduled tasks, you must ensure that the ecsServiceRole provided to Empire (`EMPIRE_ECS_SERVICE_ROLE`) allows extra permissions for AWS Lambda and CloudWatch Events. See the [ServiceRole and ServiceRolePolicies resources in the example CloudFormation stack](https://github.com/remind101/empire/blob/0e54ddc18fb4da4b4bb341991bba493cb3188548/docs/cloudformation.json#L567-L635)
