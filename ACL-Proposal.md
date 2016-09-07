@@ -62,3 +62,5 @@ backendPolicies := []Policy{
 	},
 }
 ```
+
+These code easily be encoded to JSON, and provided to the `empire server` command at boot.
