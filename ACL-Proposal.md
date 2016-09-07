@@ -30,7 +30,7 @@ type Policy struct {
 
 And the policies for the above scenario could be represented as:
 
-```
+```go
 frontendPolicies := []Policy{
 	{
 		Effect: Allow,
@@ -51,7 +51,7 @@ frontendPolicies := []Policy{
 }
 ```
 
-```
+```go
 backendPolicies := []Policy{
 	{
 		Effect: Allow,
