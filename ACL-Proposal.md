@@ -11,7 +11,7 @@ I only want to allow the frontend team access to frontend applications. The back
 
 ## Idea - IAM like policies
 
-The core API of Empire is [well defined](https://godoc.org/github.com/remind101/empire#Empire) and gives us a good place to wrap it with an ACL, using a policy based approach, similar to how IAM works.
+The core API of Empire is [well defined](https://godoc.org/github.com/remind101/empire#Empire) and gives us a good place to wrap it with an ACL, using a policy based approach, similar to how IAM works. Unfortunately, IAM is not extensible to third party services, so we'd have to implement it ourselves.
 
 Within code, a policy would be defined as:
 
