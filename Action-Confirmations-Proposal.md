@@ -16,7 +16,7 @@ Implementation wise, this will just be a simple interface that the `empire.Empir
 type ActionConfirmer interface {
         // Confirm should notify the third party of the action being performed,
         // then block until the action has been confirmed.
-        Confirm(context.Context, action string, resource string, params map[string]string) (bool, error)
+        Confirm(ctx context.Context, user *empire.User, action string, resource string, params map[string]string) (bool, error)
 }
 ```
 
