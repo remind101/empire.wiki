@@ -20,4 +20,4 @@ type ActionConfirmer interface {
 }
 ```
 
-This may dovetail into the policy documents being added in https://github.com/remind101/empire/pull/987 to configure what Empire actions should require OOB confirmations.
+This may dovetail into the policy documents being added in https://github.com/remind101/empire/pull/987 to configure what Empire actions should require confirmation.
