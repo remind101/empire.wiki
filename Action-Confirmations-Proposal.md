@@ -1,4 +1,4 @@
-Empire exposes some pretty powerful features, like allowing you to easily run and attach to a container inside your infrastructure. Obviously, this poses a potential security risk. While work is being done to add [more granular access control](https://github.com/remind101/empire/wiki/ACL-Proposal), that still doesn't fully solve the problem of an employees laptop getting stolen, or a users API key being exposed.
+Empire exposes some pretty powerful features, like allowing you to easily run and attach to a container inside your infrastructure. Obviously, this poses a potential security risk. While work is being done to add [more granular access control](https://github.com/remind101/empire/wiki/ACL-Proposal), that still doesn't fully solve the problem of an employees laptop getting stolen, or an API key being exposed.
 
 To address this, we'd like to propose "Action Confirmations" (name suggestions?). When invoking a potentially sensitive command, Empire will be able to consult a third party, to request confirmation that the action being performed should be allowed. If the action is malicious (e.g. a leaked API token), then it can be denied.
 
