@@ -35,3 +35,11 @@ We'd like to provide a native Slack slash command built into Empire for perform 
 The current API is a re-construction of the [Heroku Platform API](https://devcenter.heroku.com/articles/platform-api-reference) and we use a fork of the [hk](https://github.com/heroku/hk) client. As Empire has grown, we've begun to outgrow the constraints of the Heroku API.
 
 To avoid server/client boilerplate, I would suggest that we move to a GRPC based API and client. GRPC also handles bi-directional streaming well, which means we could get rid of the Hijack hacks for interactive runs.
+
+## ACL
+
+We'd like to have the ability to provide granular access control, so that teams only have access to the bare minimum.
+
+## Two-Factor Auth
+
+We'd like to be able to wrap security sensitive actions with a confirmation check (maybe via push notification), so that if an employee's laptop is compromised, or an access tokens is leaked, an attack could not gain access to our infrastructure.
