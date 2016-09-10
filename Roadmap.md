@@ -40,6 +40,10 @@ To avoid server/client boilerplate, I would suggest that we move to a GRPC based
 
 We'd like to have the ability to provide granular access control, so that teams only have access to the bare minimum.
 
+See https://github.com/remind101/empire/wiki/ACL-Proposal
+
 ## Two-Factor Auth
 
 We'd like to be able to wrap security sensitive actions with a confirmation check (maybe via push notification), so that if an employee's laptop is compromised, or an access tokens is leaked, an attack could not gain access to our infrastructure.
+
+See https://github.com/remind101/empire/wiki/Action-Confirmations-Proposal
