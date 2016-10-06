@@ -10,7 +10,7 @@ CloudFormation scheduler becomes the default, but existing ECS scheduler remains
 
 This release deprecates the ECS scheduler. The 0.11.x branch may receive patch updates for critical bugs and security related issues, but it will not receive any feature additions.
 
-## 1.0.0
+## 0.12.0/1.0.0
 
 Default value for `--scheduler` becomes `cloudformation`.
 
