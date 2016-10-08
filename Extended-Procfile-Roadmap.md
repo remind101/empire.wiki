@@ -13,7 +13,7 @@ Currently, there are 2 problems with port allocation:
 
 We should move port allocation into `scheduler/ecs` so that ports are allocated for ECS services as needed. The `Ports`, `Exposure`, `LoadBalancer` and `SSLCert` attributes on the [scheduler.Process](https://github.com/remind101/empire/blob/233a383ef624ce3ab81d8d6cd5d6cf4f0d3d167b/scheduler/scheduler.go#L53-L93) will be replaced by a single `Exposure` attribute, which will allow consumers to declaritively define the processes exposure settings as "http", "https", "tcp", etc.
 
-## Step 3 - Assign addition CNAME's with the process name
+## <strike>Step 3 - Assign addition CNAME's with the process name</strike> Done
 
 Right now, we CNAME the elb using the app name. If there are multiple "web" processes per app, we'll need to add additional CNAME's.
 
@@ -36,13 +36,13 @@ Then I'd get 3 CNAMEs:
 
 Currently, it only supports HTTP/HTTPS. We also want to be able to define TCP.
 
-## Step 5 - Refactor how we store process configuration and extracted Procfile
+## <strike>Step 5 - Refactor how we store process configuration and extracted Procfile</strike> Done
 
 Currently, process configuration (desired count, constraints, etc) are stored in a processes table. With an extended Procfile, we'll need to store more information (e.g. health check configurations, exposure settings, etc). It may be better to define an application manifest and store it as a document instead.
 
 Some work has already been done to move towards this in https://github.com/remind101/empire/pull/696
 
-## Step 6 - Implement the new extended Procfile format
+## <strike>Step 6 - Implement the new extended Procfile format</strike> Done
 
 Once the steps above are complete, accepting a new Procfile format should be extremely easy/straightforward.
 
