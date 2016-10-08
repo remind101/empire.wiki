@@ -42,7 +42,7 @@ We'd like to have the ability to provide granular access control, so that teams 
 
 See https://github.com/remind101/empire/wiki/ACL-Proposal
 
-## Two-Factor Auth
+## Action Confirmations
 
 We'd like to be able to wrap security sensitive actions with a confirmation check (maybe via push notification), so that if an employee's laptop is compromised, or an access tokens is leaked, an attack could not gain access to our infrastructure.
 
