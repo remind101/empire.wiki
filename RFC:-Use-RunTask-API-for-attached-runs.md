@@ -22,7 +22,7 @@ Since ECS doesn't expose any information about the Docker container ID. Empire w
 
 At the moment, attached runs are ran by the Docker daemon specified at start up (`--docker.socket`/`DOCKER_HOST`). This is also the daemon that Empire uses to pull images, when extracting a Procfile.
 
-A new flag would be added to allow you to specify some container instance constraints for where attached runs would be ran, so that you can limit attached runs to a specific host or set of hosts.
+A new flag would be added to allow you to specify some container instance constraints for where attached runs would be ran, so that you can limit attached runs to a specific host or set of hosts. By default, the zero value would let the ECS scheduler handle what instance to schedule the container on.
 
 After this change, the `DOCKER_HOST` flag would only be used to tell Empire what docker daemon to use.
 
@@ -37,3 +37,7 @@ Empire should assume that that Docker Daemon is exposed over TLS when connecting
 Since `RunTask` will return before the Docker container is started, Empire will need to poll the tasks status, and connect when it enters the 'RUNNING' state. It's possible that between this state change, and the time that Empire attaches to the container, the container could have stopped.
 
 This is also true of the existing implementation.
+
+**No container instance matching constraints**
+
+Since the previous implementation would just blindly start a container on the Docker host, resource constraints of the container instance were not taken into consideration. After this change, it's possible that starting an attached run could fail if there is no container instance matching the constraints of the task.
