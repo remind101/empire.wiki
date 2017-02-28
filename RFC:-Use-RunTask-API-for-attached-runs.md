@@ -41,3 +41,7 @@ This is also true of the existing implementation.
 **No container instance matching constraints**
 
 Since the previous implementation would just blindly start a container on the Docker host, resource constraints of the container instance were not taken into consideration. After this change, it's possible that starting an attached run could fail if there is no container instance matching the constraints of the task.
+
+**`docker pull` output won't appear**
+
+The `docker pull` will be done by the ECS agent, so no way to grab this.
