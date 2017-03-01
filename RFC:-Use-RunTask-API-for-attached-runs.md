@@ -18,6 +18,13 @@ When a container is started via ECS, Empire will need to connect to the Docker D
 
 Since ECS doesn't expose any information about the Docker container ID. Empire will use `ListContainers` to find containers where the `com.amazonaws.ecs.task-arn` label matches the started task, then attach to this container. I believe that the `RunTask` API will return before the actual Docker container is running, so Empire will need to wait for the task to enter the RUNNING state before connecting.
 
+In order for us to use `AttachToContainer`, the container needs to have been started with the `Tty` and `OpenStdin` flags. Unfortunately, the ECS API's, and the ECS agent currently do not provide a method to pass these flags down to `CreateContainer`. In order for this to work, we would need to fork the agent, and add support for specifying these flags, possibly by setting some tags in the container definition:
+
+```
+com.amazonaws.ecs.Tty=true
+com.amazonaws.ecs.OpenStdin=true
+```
+
 ### Flags
 
 At the moment, attached runs are ran by the Docker daemon specified at start up (`--docker.socket`/`DOCKER_HOST`). This is also the daemon that Empire uses to pull images, when extracting a Procfile.
