@@ -21,8 +21,8 @@ Since ECS doesn't expose any information about the Docker container ID. Empire w
 In order for us to use `AttachToContainer`, the container needs to have been started with the `Tty` and `OpenStdin` flags. Unfortunately, the ECS API's, and the ECS agent currently do not provide a method to pass these flags down to `CreateContainer`. In order for this to work, we would need to fork the agent, and add support for specifying these flags, possibly by setting some tags in the container definition:
 
 ```
-com.amazonaws.ecs.Tty=true
-com.amazonaws.ecs.OpenStdin=true
+docker.config.Tty=true
+docker.config.OpenStdin=true
 ```
 
 ### Flags
