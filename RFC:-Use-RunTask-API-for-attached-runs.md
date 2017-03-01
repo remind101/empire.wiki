@@ -12,11 +12,17 @@ When you run a command like `emp run bash`, Empire uses the Docker scheduler, co
 
 ## Proposal
 
-I'm proposing that we instead just use the `RunTask` API (which detached runs already use), and use the Docker Daemon `AttachToContainer` API to attach to the container on the given host, after ECS has started it.
+I'm proposing that we instead just use the `RunTask` API (which detached runs already use), and use the Docker Daemon `CreateExec`/`StartExec` API to attach to the container on the given host, after ECS has started it. When using the RunTask API, it will start the container using a dummy command that runs forever. According to http://unix.stackexchange.com/questions/42901/how-to-do-nothing-forever-in-an-elegant-way, this is the best POSIX compliant way to block forever:
 
-When a container is started via ECS, Empire will need to connect to the Docker Daemon on the host that ECS started the container on. Empire will open a new connection for each attach run.
+```
+tail -f /dev/null
+```
 
-Since ECS doesn't expose any information about the Docker container ID. Empire will use `ListContainers` to find containers where the `com.amazonaws.ecs.task-arn` label matches the started task, then attach to this container. I believe that the `RunTask` API will return before the actual Docker container is running, so Empire will need to wait for the task to enter the RUNNING state before connecting.
+When a container is started via ECS, Empire will need to connect to the Docker Daemon on the host that ECS started the container on. Empire will open a new docker connection for each attached run.
+
+Since ECS doesn't expose any information about the Docker container ID. Empire will use `ListContainers` to find containers where the `com.amazonaws.ecs.task-arn` label matches the started task, then create a new exec instance within this container. I believe that the `RunTask` API will return before the actual Docker container is running, so Empire will need to wait for the task to enter the RUNNING state before connecting.
+
+When the exec instance is stopped, the `StopTask` API will be called.
 
 ### Flags
 
@@ -31,12 +37,6 @@ After this change, the `DOCKER_HOST` flag would only be used to tell Empire what
 Empire should assume that that Docker Daemon is exposed over TLS when connecting to the container instance.
 
 ### Considerations
-
-**Race condition between starting the task and attaching to the container**
-
-Since `RunTask` will return before the Docker container is started, Empire will need to poll the tasks status, and connect when it enters the 'RUNNING' state. It's possible that between this state change, and the time that Empire attaches to the container, the container could have stopped.
-
-This is also true of the existing implementation.
 
 **No container instance matching constraints**
 
