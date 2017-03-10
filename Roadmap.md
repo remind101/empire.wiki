@@ -1,29 +1,6 @@
-## <strike>Scheduled tasks</strike> [Done](https://github.com/remind101/empire/pull/919)
+## ECS based attached runs
 
-This may not necessarily be built into Empire itself, but maybe as a separate daemon that you can run that consumes the [Empire API over RPC](https://github.com/remind101/empire/issues/711)
-
-## <strike>Custom CloudFormation resources</strike> [Done](https://github.com/remind101/empire/pull/855)
-
-See https://github.com/remind101/empire/issues/810
-
-## <strike>CloudFormation scheduling backend</strike> [Done](https://github.com/remind101/empire/pull/803)
-
-https://github.com/remind101/empire/issues/578
-
-## <strike>Build on demand</strike> [Done](https://github.com/remind101/empire/pull/747)
-
-Within the GitHub Deployments integration, we could integrate with a docker build system (e.g. Conveyor) to build Docker images from git sha's on demand.
-
-## <strike>Support Docker logging drivers</strike> [Done](https://github.com/remind101/empire/pull/731)
-
-Now that ECS has support for configuring logging drivers and options, we can move to something more configurable and allow users to use something other than the json-file driver.
-
-
-## <strike>Extended procfiles</strike>
-
-We'd like to support an "extended" procfile format. The first iteration of this will likely start with only allowing health checks to be configured. https://github.com/remind101/empire/pull/696 may be a pre-requisite to make this easy.
-
-See https://github.com/remind101/empire/wiki/Extended-Procfile-Roadmap for more information.
+https://github.com/remind101/empire/wiki/RFC:-Use-RunTask-API-for-attached-runs
 
 ## Slack interface
 
