@@ -1,4 +1,4 @@
-## ECS based attached runs
+## <strike>ECS based attached runs</strike> [Done](https://github.com/remind101/empire/pull/1043)
 
 https://github.com/remind101/empire/wiki/RFC:-Use-RunTask-API-for-attached-runs
 
