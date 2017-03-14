@@ -2,6 +2,14 @@
 
 https://github.com/remind101/empire/wiki/RFC:-Use-RunTask-API-for-attached-runs
 
+## `emp attach`
+
+We'd like to support an `emp attach` command to allow attaching to an existing process.
+
+## `emp exec`
+
+We'd like to support exec'ing a process in an existing task (e.g. to gdb debug something).
+
 ## Slack interface
 
 We'd like to provide a native Slack slash command built into Empire for perform operations. See https://github.com/remind101/empire/pull/708 for a work in progress implementation.
