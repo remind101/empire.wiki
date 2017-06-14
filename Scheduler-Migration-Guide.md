@@ -2,6 +2,13 @@
 
 This document will guide you in the steps necessary to safely migrate applications to the new CloudFormation backend, with minimal amount of downtime.
 
+### Prerequisites
+
+This guide assumes:
+
+1. You are using Empire v0.11.x
+2. You have launched Empire with `--scheduler=cloudformation-migration` (default in 0.11)
+
 ### Step 1 - Create the CloudFormation stack
 
 The first step will create the new CloudFormation stack with the ECS/ELB resources created, but without altering the `<app>.empire` CNAME record.
