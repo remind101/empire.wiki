@@ -6,7 +6,7 @@ This document will guide you in the steps necessary to safely migrate applicatio
 
 This guide assumes:
 
-1. You are using Empire v0.11.x
+1. You are using Empire v0.11.1 (note that v0.11.0 has a bug that can prevent migrations from working properly).
 2. You have launched Empire with `--scheduler=cloudformation-migration` (default in 0.11)
 
 ### Step 1 - Create the CloudFormation stack
